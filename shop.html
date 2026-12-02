@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pet Shop | Dr. Murtaza Pet Care — University Town, Peshawar</title>
+  <meta name="description" content="Order cat food, dog food, pet accessories, and vet-approved care items from Dr. Murtaza Pet Care in University Town, Peshawar (10:00 AM – 10:00 PM) via WhatsApp." />
+
+  <!-- Google Fonts & Tailwind CSS -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"Playfair Display"', 'serif'],
+          },
+          colors: {
+            logo: {
+              navy: '#172554',
+              blue: '#1e3a8a',
+              bright: '#1d4ed8',
+              silver: '#cbd5e1',
+              ice: '#eff6ff'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased selection:bg-logo-blue selection:text-white">
+
+  <!-- Top Clinic Hours & Call Bar -->
+  <div class="bg-logo-navy text-slate-200 text-xs sm:text-sm py-2 px-4 border-b border-blue-900">
+    <div class="max-w-6xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2 font-medium">
+        <span class="inline-block w-2 h-2 rounded-full bg-slate-300"></span>
+        <span>Clinic &amp; Shop Hours: <strong class="text-white">10:00 AM – 10:00 PM</strong> • University Town, Peshawar</span>
+      </div>
+      <a href="tel:+923345738580" class="inline-flex items-center gap-1.5 bg-red-600 hover:bg-red-700 text-white font-bold px-3 py-1 rounded-full text-xs transition">
+        Call: 0334-5738580
+      </a>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="index.html" class="flex items-center gap-2.5">
+        <img
+          src="logo.png"
+          alt="Dr. Murtaza Pet Care Logo"
+          onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+          class="w-10 h-10 rounded-xl object-cover bg-logo-blue border border-blue-900/20"
+        />
+        <div class="hidden w-10 h-10 rounded-xl bg-logo-blue text-slate-200 flex items-center justify-center">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-7-4.5-9.5-9.5A5.5 5.5 0 0112 6.2a5.5 5.5 0 019.5 5.3C19 16.5 12 21 12 21z" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4.5 12h3l1.5-2.5 2 5 1.5-2.5h2.5" />
+          </svg>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-serif text-lg sm:text-xl font-bold text-logo-blue tracking-tight leading-none">Dr. Murtaza Pet Care</span>
+          <span class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold mt-0.5">Pet Shop</span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-7 text-sm font-medium text-slate-700">
+        <a href="index.html" class="hover:text-logo-bright transition">Clinic Home</a>
+        <a href="index.html#services" class="hover:text-logo-bright transition">Services</a>
+        <a href="petshop.html" class="text-logo-blue font-bold">Pet Shop</a>
+        <a href="index.html#contact" class="hover:text-logo-bright transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button onclick="toggleCart(true)" aria-label="Open Cart"
+          class="inline-flex items-center gap-2 bg-logo-bright hover:bg-logo-blue text-white text-sm font-semibold px-4 py-2 rounded-full shadow-sm transition">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 3h1.386c.51 0 .955.343 1.087.835l.383 1.437M7.5 14.25a3 3 0 00-3 3h15.75m-12.75-3h11.218c1.121-2.3 2.1-4.684 2.924-7.138a60.114 60.114 0 00-16.536-1.84M7.5 14.25L5.106 5.272M6 20.25a.75.75 0 11-1.5 0 .75.75 0 011.5 0zm12.75 0a.75.75 0 11-1.5 0 .75.75 0 011.5 0z" />
+          </svg>
+          <span>Cart</span>
+          <span id="cartCount" class="bg-white text-logo-blue text-xs font-extrabold px-2 py-0.5 rounded-full leading-none">0</span>
+        </button>
+
+        <button id="menuBtn" aria-label="Toggle Menu" class="md:hidden p-2 rounded-lg text-slate-700 hover:bg-slate-100">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div id="mobileMenu" class="hidden md:hidden bg-white border-b border-slate-200 px-4 pt-2 pb-5 space-y-3 text-sm font-medium">
+      <a href="index.html" class="block py-1.5 text-slate-700">Clinic Home</a>
+      <a href="index.html#services" class="block py-1.5 text-slate-700">Services</a>
+      <a href="petshop.html" class="block py-1.5 text-logo-blue font-bold">Pet Shop</a>
+      <a href="index.html#contact" class="block py-1.5 text-slate-700">Contact</a>
+    </div>
+  </header>
+
+  <!-- Shop Banner -->
+  <section class="bg-gradient-to-b from-logo-navy via-logo-blue to-blue-900 text-white py-12 sm:py-16 px-4 sm:px-6">
+    <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="space-y-3">
+        <span class="inline-block bg-white/10 border border-slate-300/25 px-3.5 py-1 rounded-full text-xs font-semibold tracking-wide text-slate-200">
+          DR. MURTAZA PET CARE • PESHAWAR
+        </span>
+        <h1 class="font-serif text-3xl sm:text-4xl font-bold">Pet Shop &amp; Nutrition</h1>
+        <p class="text-slate-200/90 text-sm sm:text-base max-w-2xl">
+          Select items, add your delivery address or clinic pickup choice, and checkout directly to Dr. Murtaza's WhatsApp (<strong class="text-white">0334-5738580</strong>).
+        </p>
+      </div>
+      <a href="index.html" class="inline-flex items-center justify-center bg-white text-logo-blue hover:bg-logo-ice font-bold text-sm px-5 py-3 rounded-full transition shrink-0">
+        ← Back to Clinic
+      </a>
+    </div>
+  </section>
+
+  <!-- Catalog & Filters -->
+  <main class="py-14 sm:py-20 px-4 sm:px-6 max-w-6xl mx-auto">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+      <div id="categoryFilters" class="flex flex-wrap gap-2">
+        <button onclick="filterProducts('All')" class="filter-btn bg-logo-blue text-white text-xs font-semibold px-4 py-2 rounded-full transition">All</button>
+        <button onclick="filterProducts('Cat Food')" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs font-semibold px-4 py-2 rounded-full transition">Cat Food</button>
+        <button onclick="filterProducts('Dog Food')" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs font-semibold px-4 py-2 rounded-full transition">Dog Food</button>
+        <button onclick="filterProducts('Health & Care')" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs font-semibold px-4 py-2 rounded-full transition">Health &amp; Care</button>
+        <button onclick="filterProducts('Accessories')" class="filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs font-semibold px-4 py-2 rounded-full transition">Accessories</button>
+      </div>
+      <button onclick="toggleCart(true)" class="text-xs font-bold uppercase tracking-wider text-logo-bright hover:underline">
+        View Cart &amp; Checkout →
+      </button>
+    </div>
+
+    <div id="productGrid" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-logo-navy text-slate-300 py-10 px-4 sm:px-6 text-sm">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <img
+          src="logo.png"
+          alt="Dr. Murtaza Pet Care"
+          onerror="this.classList.add('hidden');"
+          class="w-9 h-9 rounded-lg object-cover bg-logo-blue"
+        />
+        <div>
+          <span class="font-serif text-white font-bold text-base">Dr. Murtaza Pet Care</span>
+          <span class="block text-xs text-slate-400 mt-0.5">Zamzam Market, 1 Rehman Baba Road, University Town, Peshawar • 10 AM – 10 PM</span>
+        </div>
+      </div>
+      <p class="text-xs text-slate-400">&copy; 2026 Dr. Murtaza Pet Care. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Slide-Over Cart & WhatsApp Checkout Drawer -->
+  <div id="cartOverlay" onclick="toggleCart(false)" class="fixed inset-0 bg-slate-950/50 z-50 hidden"></div>
+  <aside id="cartDrawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-300 flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-xl font-bold text-slate-900">Your Pet Shop Cart</h2>
+        <p class="text-xs text-slate-500">Order sent directly to Dr. Murtaza on WhatsApp</p>
+      </div>
+      <button onclick="toggleCart(false)" aria-label="Close Cart" class="p-2 rounded-lg text-slate-500 hover:bg-slate-100">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto p-5 space-y-6">
+      <div id="cartItemsList" class="space-y-3"></div>
+
+      <form id="checkoutForm" onsubmit="checkoutToWhatsApp(event)" class="hidden border-t border-slate-200 pt-5 space-y-4">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-logo-bright">Delivery &amp; Contact Details</h3>
+
+        <div>
+          <label for="custName" class="block text-xs font-semibold text-slate-700 mb-1">Full Name *</label>
+          <input type="text" id="custName" required placeholder="Your full name"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-logo-bright" />
+        </div>
+
+        <div>
+          <label for="custPhone" class="block text-xs font-semibold text-slate-700 mb-1">Phone / WhatsApp Number *</label>
+          <input type="tel" id="custPhone" required placeholder="03XX-XXXXXXX"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-logo-bright" />
+        </div>
+
+        <div>
+          <label for="deliveryOption" class="block text-xs font-semibold text-slate-700 mb-1">Order Type *</label>
+          <select id="deliveryOption" onchange="toggleAddressField()"
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm bg-white focus:outline-none focus:border-logo-bright">
+            <option value="Home Delivery (Peshawar)">Home Delivery (Peshawar)</option>
+            <option value="Pickup from Clinic (University Town)">Pickup from Clinic (University Town)</option>
+          </select>
+        </div>
+
+        <div id="addressWrapper">
+          <label for="custAddress" class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address *</label>
+          <textarea id="custAddress" rows="2" required placeholder="House #, Street, Area in Peshawar..."
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-logo-bright"></textarea>
+        </div>
+
+        <div>
+          <label for="orderNotes" class="block text-xs font-semibold text-slate-700 mb-1">Notes (Optional)</label>
+          <input type="text" id="orderNotes" placeholder="Landmark or delivery note..."
+            class="w-full px-3.5 py-2.5 rounded-lg border border-slate-300 text-sm focus:outline-none focus:border-logo-bright" />
+        </div>
+
+        <div class="bg-slate-50 p-3.5 rounded-xl border border-slate-200 flex items-center justify-between">
+          <span class="text-sm font-semibold text-slate-700">Estimated Total:</span>
+          <span id="cartTotal" class="text-lg font-bold text-logo-blue">Rs. 0</span>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-logo-bright hover:bg-logo-blue text-white font-bold py-3.5 px-5 rounded-xl shadow-md transition text-sm">
+          Checkout &amp; Send Order to Dr. Murtaza (WhatsApp)
+        </button>
+      </form>
+    </div>
+  </aside>
+
+  <!-- Scroll-to-Top Arrow (Appears Near Bottom of Page) -->
+  <button
+    id="scrollTopBtn"
+    type="button"
+    aria-label="Scroll back to top"
+    onclick="window.scrollTo({ top: 0, behavior: 'smooth' })"
+    class="fixed bottom-5 right-5 z-40 opacity-0 pointer-events-none translate-y-3 transition-all duration-300 bg-logo-blue hover:bg-logo-navy text-white w-11 h-11 rounded-full shadow-xl border border-slate-300/30 flex items-center justify-center">
+    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+    </svg>
+  </button>
+
+  <script>
+    const DOC_WHATSAPP = "923345738580";
+
+    const PRODUCTS = [
+      { id: 1, name: "Reflex Plus Adult Cat Food (1.5 kg)", category: "Cat Food", price: 2650, tag: "Bestseller", desc: "Balanced chicken & rice formula for indoor & adult cats." },
+      { id: 2, name: "Royal Canin Kitten Dry Food (2 kg)", category: "Cat Food", price: 5800, tag: "Vet Choice", desc: "Immune & digestive support for kittens up to 12 months." },
+      { id: 3, name: "Reflex Plus Puppy & Adult Dog Food (3 kg)", category: "Dog Food", price: 4200, tag: "Popular", desc: "High-protein nutrition for healthy coat, joints & energy." },
+      { id: 4, name: "Pedigree Adult Chicken & Veg (3 kg)", category: "Dog Food", price: 3600, tag: "Daily Diet", desc: "Complete daily nutrition for adult dogs of all breeds." },
+      { id: 5, name: "Bentonite Clumping Cat Litter (10 L)", category: "Accessories", price: 1450, tag: "Odor Control", desc: "Dust-free, fast-clumping scented litter for easy scooping." },
+      { id: 6, name: "Broad-Spectrum Deworming Tablets (Pack)", category: "Health & Care", price: 850, tag: "Vet Recommended", desc: "Internal parasite protection for cats & dogs (dose by weight)." },
+      { id: 7, name: "Anti-Tick & Flea Medicated Shampoo (250 ml)", category: "Health & Care", price: 1100, tag: "Skin Care", desc: "Gentle antiparasitic & soothing wash for healthy fur." },
+      { id: 8, name: "Adjustable Harness & Leash Set", category: "Accessories", price: 1350, tag: "Durable", desc: "Breathable padded chest harness with reflective stitching." }
+    ];
+
+    let cart = [];
+    let activeCategory = "All";
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = activeCategory === "All"
+        ? PRODUCTS
+        : PRODUCTS.filter(p => p.category === activeCategory);
+
+      grid.innerHTML = filtered.map(product => `
+        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-sm hover:shadow-md transition flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-logo-blue bg-logo-ice px-2.5 py-1 rounded-full">${product.category}</span>
+              <span class="text-[11px] font-semibold text-slate-500">${product.tag}</span>
+            </div>
+            <h3 class="font-serif text-lg font-bold text-slate-900 leading-snug mb-2">${product.name}</h3>
+            <p class="text-xs text-slate-600 leading-relaxed mb-4">${product.desc}</p>
+          </div>
+          <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+            <span class="font-bold text-base text-slate-900">Rs. ${product.price.toLocaleString()}</span>
+            <button onclick="addToCart(${product.id})"
+              class="bg-logo-bright hover:bg-logo-blue text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition">
+              + Add to Cart
+            </button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterProducts(category) {
+      activeCategory = category;
+      document.querySelectorAll(".filter-btn").forEach(btn => {
+        if (btn.textContent.trim() === category) {
+          btn.className = "filter-btn bg-logo-blue text-white text-xs font-semibold px-4 py-2 rounded-full transition";
+        } else {
+          btn.className = "filter-btn bg-white text-slate-700 hover:bg-slate-100 border border-slate-200 text-xs font-semibold px-4 py-2 rounded-full transition";
+        }
+      });
+      renderProducts();
+    }
+
+    function addToCart(productId) {
+      const existing = cart.find(item => item.id === productId);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        const product = PRODUCTS.find(p => p.id === productId);
+        cart.push({ ...product, qty: 1 });
+      }
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function changeQty(productId, delta) {
+      const item = cart.find(i => i.id === productId);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) {
+        cart = cart.filter(i => i.id !== productId);
+      }
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const countEl = document.getElementById("cartCount");
+      const listEl = document.getElementById("cartItemsList");
+      const formEl = document.getElementById("checkoutForm");
+      const totalEl = document.getElementById("cartTotal");
+
+      const totalQty = cart.reduce((sum, i) => sum + i.qty, 0);
+      const totalAmount = cart.reduce((sum, i) => sum + i.price * i.qty, 0);
+
+      countEl.textContent = totalQty;
+      totalEl.textContent = `Rs. ${totalAmount.toLocaleString()}`;
+
+      if (cart.length === 0) {
+        listEl.innerHTML = `
+          <div class="text-center py-12 text-slate-500">
+            <p class="font-semibold text-slate-700">Your cart is empty</p>
+            <p class="text-xs mt-1">Add items from the Pet Shop to send an order on WhatsApp.</p>
+          </div>
+        `;
+        formEl.classList.add("hidden");
+        return;
+      }
+
+      formEl.classList.remove("hidden");
+      listEl.innerHTML = cart.map(item => `
+        <div class="flex items-center justify-between gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+          <div class="min-w-0">
+            <h4 class="text-sm font-bold text-slate-900 truncate">${item.name}</h4>
+            <p class="text-xs text-slate-600">Rs. ${item.price.toLocaleString()} each</p>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="changeQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">-</button>
+            <span class="text-sm font-bold w-5 text-center">${item.qty}</span>
+            <button onclick="changeQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">+</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function toggleCart(open) {
+      const drawer = document.getElementById("cartDrawer");
+      const overlay = document.getElementById("cartOverlay");
+      if (open) {
+        overlay.classList.remove("hidden");
+        drawer.classList.remove("translate-x-full");
+      } else {
+        overlay.classList.add("hidden");
+        drawer.classList.add("translate-x-full");
+      }
+    }
+
+    function toggleAddressField() {
+      const option = document.getElementById("deliveryOption").value;
+      const addrWrapper = document.getElementById("addressWrapper");
+      const addrInput = document.getElementById("custAddress");
+      if (option.includes("Pickup")) {
+        addrWrapper.classList.add("hidden");
+        addrInput.required = false;
+      } else {
+        addrWrapper.classList.remove("hidden");
+        addrInput.required = true;
+      }
+    }
+
+    function checkoutToWhatsApp(e) {
+      e.preventDefault();
+      if (cart.length === 0) return;
+
+      const name = document.getElementById("custName").value.trim();
+      const phone = document.getElementById("custPhone").value.trim();
+      const deliveryOption = document.getElementById("deliveryOption").value;
+      const address = document.getElementById("custAddress").value.trim();
+      const notes = document.getElementById("orderNotes").value.trim();
+
+      let total = 0;
+      let itemsText = "";
+      cart.forEach((item, idx) => {
+        const lineTotal = item.price * item.qty;
+        total += lineTotal;
+        itemsText += `${idx + 1}. ${item.name} x${item.qty} = Rs. ${lineTotal.toLocaleString()}\n`;
+      });
+
+      let msg = `*New Pet Shop Order — Dr. Murtaza Pet Care*\n\n`;
+      msg += `*Customer:* ${name}\n`;
+      msg += `*Phone:* ${phone}\n`;
+      msg += `*Order Type:* ${deliveryOption}\n`;
+      if (!deliveryOption.includes("Pickup") && address) {
+        msg += `*Delivery Address:* ${address}\n`;
+      }
+      msg += `\n*Order Items:*\n${itemsText}`;
+      msg += `\n*Total Amount:* Rs. ${total.toLocaleString()}\n`;
+      if (notes) msg += `*Notes:* ${notes}\n`;
+
+      window.open(`https://wa.me/${DOC_WHATSAPP}?text=${encodeURIComponent(msg)}`, "_blank");
+    }
+
+    document.getElementById("menuBtn").addEventListener("click", () => {
+      document.getElementById("mobileMenu").classList.toggle("hidden");
+    });
+
+    const scrollTopBtn = document.getElementById("scrollTopBtn");
+    window.addEventListener("scroll", () => {
+      const scrollPosition = window.scrollY + window.innerHeight;
+      const nearBottomThreshold = document.documentElement.scrollHeight - 350;
+
+      if (scrollPosition >= nearBottomThreshold && window.scrollY > 400) {
+        scrollTopBtn.classList.remove("opacity-0", "pointer-events-none", "translate-y-3");
+        scrollTopBtn.classList.add("opacity-100", "pointer-events-auto", "translate-y-0");
+      } else {
+        scrollTopBtn.classList.add("opacity-0", "pointer-events-none", "translate-y-3");
+        scrollTopBtn.classList.remove("opacity-100", "pointer-events-auto", "translate-y-0");
+      }
+    }, { passive: true });
+
+    renderProducts();
+    updateCartUI();
+  </script>
+</body>
+</html>
